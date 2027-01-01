@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if screen %}{{ screen.title }} · {% endif %}InternshipShield{% endblock %}
+{% block content %}
+{% if screen %}
+  <section class="hero">
+    <p class="eyebrow">{{ screen.owner }}</p>
+    <h1>{{ screen.title }}</h1>
+    <p class="tagline">{{ screen.tagline }}</p>
+  </section>
+  <section class="empty" aria-label="{{ screen.title }} empty state">
+    <h2>Nothing here yet</h2>
+    <p>{{ screen.empty }}</p>
+  </section>
+{% else %}
+  <section class="hero">
+    <p class="eyebrow">India-first · Students</p>
+    <h1>Find real internships. Spot fake offers.</h1>
+    <p class="tagline">Discover from verified sources, capture every application in bulk, and check a suspicious offer before you pay anyone anything.</p>
+  </section>
+  <section class="cards" aria-label="Screens">
+    {% for s in screens %}
+    <a class="card" href="{{ s.path }}">
+      <span class="eyebrow">{{ s.owner }}</span>
+      <strong>{{ s.title }}</strong>
+      <span>{{ s.tagline }}</span>
+    </a>
+    {% endfor %}
+  </section>
+{% endif %}
+{% endblock %}
