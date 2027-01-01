@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}InternshipShield{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">InternshipShield</a>
+    <nav aria-label="Primary">
+      {% for s in screens %}
+      <a href="{{ s.path }}"{% if screen and screen.slug == s.slug %} aria-current="page" class="active"{% endif %}>{{ s.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p>Verified-source discovery, bulk capture, and explainable fake-offer checking.</p>
+    <p class="muted">Never pay a fee to get an internship. A real employer does not charge you to work.</p>
+  </footer>
+</body>
+</html>
