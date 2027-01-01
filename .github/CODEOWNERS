@@ -1,7 +1,7 @@
-# Replace these placeholders with real GitHub usernames, then uncomment.
-# Person A owns Find and Capture; Person B owns Protect and Track.
-# app/capture/    @person-a-github-username
-# app/ingestion/  @person-a-github-username
-# app/checkers/   @person-b-github-username
-# app/services/   @person-b-github-username
-# docs/           @person-a-github-username @person-b-github-username
+# Person A (Amaan Qureshi) owns Find and Capture; Person B (Tithi Shah) owns Protect and Track.
+app/capture/    @Amaan-cyan
+app/ingestion/  @Amaan-cyan
+app/web/        @Amaan-cyan
+app/checkers/   @TithiShah-5
+app/services/   @TithiShah-5
+docs/           @Amaan-cyan @TithiShah-5
