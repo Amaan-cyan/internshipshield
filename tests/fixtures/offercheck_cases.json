@@ -1,0 +1,129 @@
+[
+  {
+    "id": "high-001",
+    "source": "synthetic",
+    "claimed_company": "Google",
+    "sender_email": "google.hr.internship@gmail.com",
+    "message": "Selected for a Google internship, Rs 80000/month, no interview. Pay Rs 1999 registration fee within 2 hours to confirm your seat.",
+    "expected_verdict": "high_risk",
+    "expected_confidence": "high",
+    "expected_reason_codes": [
+      "payment_request",
+      "personal_email_brand_claim",
+      "guaranteed_selection",
+      "urgency"
+    ],
+    "notes": "Classic fake-offer pattern. Payment plus urgency and guaranteed selection must trigger the hard safety floor."
+  },
+  {
+    "id": "high-002",
+    "source": "synthetic",
+    "claimed_company": "Microsoft",
+    "sender_email": "hr@micros0ft-careers.in",
+    "message": "Your Microsoft internship offer is ready. Pay a refundable security deposit of Rs 4999 today to receive the offer letter.",
+    "expected_verdict": "high_risk",
+    "expected_confidence": "high",
+    "expected_reason_codes": [
+      "payment_request",
+      "lookalike_domain",
+      "urgency"
+    ],
+    "notes": "Lookalike domain plus payment request must be high risk."
+  },
+  {
+    "id": "high-003",
+    "source": "synthetic",
+    "claimed_company": "TaskEarn",
+    "sender_email": "",
+    "message": "Earn Rs 3000 daily by liking videos. First tasks are free. Deposit Rs 2000 to unlock higher-paying merchant tasks and withdraw your earnings.",
+    "expected_verdict": "high_risk",
+    "expected_confidence": "medium",
+    "expected_reason_codes": [
+      "payment_request",
+      "unrealistic_stipend"
+    ],
+    "notes": "Task-ladder pattern. Deposit to unlock earnings is a payment trap."
+  },
+  {
+    "id": "needs-001",
+    "source": "synthetic",
+    "claimed_company": "BrightCode",
+    "sender_email": "founder.brightcode@gmail.com",
+    "message": "Hi, we are a small startup hiring one frontend intern. Please share your GitHub and we will schedule a 30-minute interview this week. Stipend is Rs 10000/month.",
+    "expected_verdict": "needs_verification",
+    "expected_confidence": "low",
+    "expected_reason_codes": [
+      "weak_company_footprint"
+    ],
+    "notes": "Small startup using Gmail with a real interview process and no payment ask. This should not be high risk, but proof is missing."
+  },
+  {
+    "id": "needs-002",
+    "source": "synthetic",
+    "claimed_company": "",
+    "sender_email": "",
+    "message": "Congratulations, you are selected for an internship. Reply to continue.",
+    "expected_verdict": "needs_verification",
+    "expected_confidence": "low",
+    "expected_reason_codes": [
+      "insufficient_evidence"
+    ],
+    "notes": "Too little evidence to call low risk. Missing proof must not look like safety."
+  },
+  {
+    "id": "needs-003",
+    "source": "synthetic",
+    "claimed_company": "ExampleTech",
+    "sender_email": "careers@exampletech.com",
+    "message": "You have cleared the interview for the ExampleTech internship. Please pay a refundable laptop deposit of Rs 5000 before joining.",
+    "expected_verdict": "needs_verification",
+    "expected_confidence": "high",
+    "expected_reason_codes": [
+      "payment_request",
+      "verified_official_domain"
+    ],
+    "notes": "Official-looking domain does not cancel a payment request. Hard floor keeps this at needs verification or higher."
+  },
+  {
+    "id": "low-001",
+    "source": "synthetic",
+    "claimed_company": "ExampleTech",
+    "sender_email": "careers@exampletech.com",
+    "message": "Thank you for applying through our careers page. Your assessment is scheduled on the official portal. No fee is required at any stage.",
+    "expected_verdict": "low_risk",
+    "expected_confidence": "high",
+    "expected_reason_codes": [
+      "verified_official_domain",
+      "genuine_process_history"
+    ],
+    "notes": "Official domain, official process, and no payment ask."
+  },
+  {
+    "id": "low-002",
+    "source": "synthetic",
+    "claimed_company": "DataNest",
+    "sender_email": "hr@datanest.io",
+    "message": "Your DataNest data intern application has moved to the interview round. The role is listed on datanest.io/careers and the stipend is Rs 15000/month.",
+    "expected_verdict": "low_risk",
+    "expected_confidence": "high",
+    "expected_reason_codes": [
+      "verified_official_domain",
+      "role_on_official_careers_page"
+    ],
+    "notes": "Sender domain matches the company domain and the role is on the official careers page."
+  },
+  {
+    "id": "low-003",
+    "source": "synthetic",
+    "claimed_company": "CloudWorks",
+    "sender_email": "talent@cloudworks.dev",
+    "message": "After your technical interview, we would like to offer you the CloudWorks backend internship. Please verify the offer letter on cloudworks.dev before sharing documents.",
+    "expected_verdict": "low_risk",
+    "expected_confidence": "medium",
+    "expected_reason_codes": [
+      "verified_official_domain",
+      "genuine_process_history"
+    ],
+    "notes": "Interview happened, sender domain matches, and the student is told to verify before sharing documents."
+  }
+]
