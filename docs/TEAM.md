@@ -2,11 +2,11 @@
 
 | | Name | GitHub username | Weekly timebox |
 |---|---|---|---|
-| Person A - Find and Capture Lead | _choose together_ | | |
-| Person B - Protect and Track Lead | _choose together_ | | |
+| Person A - Find and Capture Lead (frontend-heavy) | Amaan Qureshi | Amaan-cyan | |
+| Person B - Protect and Track Lead | Tithi Shah | TithiShah-5 | |
 
 Team members: **Amaan Qureshi** (GitHub: Amaan-cyan) and **Tithi Shah** (GitHub: TithiShah-5).
-Swap the two columns whole if strengths are the reverse; do not split a layer.
+Amaan chose Person A on 2027-01-01 because it is the more frontend-heavy side: Discover and Capture screens, bulk-paste review UI, and the shared UI shell/templates. Person B still builds the Check verdict and Tracker/Today screens, but that side is heavier on checker logic, security, and evaluation.
 
 - Weekly demo slot: ____________
 - Day-to-day chat: ____________

@@ -4,7 +4,7 @@
 
 Companion to the Final Product and Engineering Blueprint v3.0 · 1 January 2027
 
-> Team: **Amaan Qureshi** and **Tithi Shah**. Choose together who is Person A and who is Person B, write it here, and keep the columns whole: Person A = ____________ · Person B = ____________ · Weekly timebox each = ______ hours. If your strengths are the reverse of this sheet, swap the two columns entirely. Do not split a single layer between both people — that is how merge conflicts, duplicated work, and "I thought you were doing it" happen.
+> Team: **Amaan Qureshi** and **Tithi Shah**. **Person A = Amaan Qureshi** (chosen 2027-01-01 as the more frontend-heavy side: Discover and Capture screens, bulk-paste review UI, shared UI shell and templates) · **Person B = Tithi Shah** · Weekly timebox each = ______ hours. If your strengths are the reverse of this sheet, swap the two columns entirely. Do not split a single layer between both people — that is how merge conflicts, duplicated work, and "I thought you were doing it" happen.
 
 ## The division at a glance
 
