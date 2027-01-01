@@ -10,7 +10,13 @@ def test_registry_loads_and_ids_unique():
 def test_every_source_has_terms_evidence():
     for source in load_sources():
         assert source.status in ALLOWED_STATUSES
-        assert source.terms_url.startswith("https://")
+        if source.terms_url is None:
+            # Honest null: terms unread, and the note must admit it.
+            notes = source.notes.lower()
+            assert "terms" in notes and ("found" in notes or "unread" in notes)
+            assert source.status in {"needs_permission", "link_only", "avoid"}
+        else:
+            assert source.terms_url.startswith("https://")
         assert source.terms_checked_on  # ISO date, checked by hand
         assert source.notes.strip()
 

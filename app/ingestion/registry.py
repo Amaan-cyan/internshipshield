@@ -41,7 +41,7 @@ class Source:
     id: str
     name: str
     homepage: str
-    terms_url: str
+    terms_url: str | None  # None means terms could not be found/read; notes must say so
     terms_checked_on: str
     status: str
     method: str
