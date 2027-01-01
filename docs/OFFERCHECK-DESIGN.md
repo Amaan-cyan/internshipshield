@@ -50,6 +50,7 @@ Before scoring, extract what is available:
 - sender email and sender domain
 - links and link domains
 - payment request and payment method
+- pay-to-unlock wording, such as deposit to unlock tasks, earnings, withdrawal, or higher-value work
 - phone or UPI identifiers only for consented fingerprinting later
 - process claims such as "no interview" or "direct selection"
 
@@ -62,6 +63,7 @@ Each checker looks for one signal and returns a reason if found.
 Initial checker modules:
 
 - payment checker
+- pay-to-unlock-earnings checker
 - personal email brand claim checker
 - lookalike domain checker
 - urgency checker
@@ -88,6 +90,7 @@ Risk signals:
 | Reason code | Weight | Meaning |
 | --- | ---: | --- |
 | payment_request | +40 | Asks for fee, deposit, training charge, registration charge, or similar payment |
+| pay_to_unlock_earnings | +25 | Asks the student to pay or deposit money to unlock tasks, earnings, withdrawal, or higher-value work |
 | lookalike_domain | +30 | Sender or link domain resembles a known brand but is not the official domain |
 | personal_email_brand_claim | +25 | Claims to be a known company but writes from Gmail or another personal email provider |
 | impossible_timeline | +25 | Offer arrives with no believable process history |
@@ -119,18 +122,22 @@ Floor rules:
 
 1. Any payment request means the verdict is at least Needs Verification.
 2. Payment plus urgency, secrecy, guaranteed selection, personal-email brand claim, or lookalike domain means High Risk.
-3. Lookalike domain plus brand claim means at least Needs Verification.
-4. Lookalike domain plus payment or urgency means High Risk.
-5. Insufficient evidence cannot be Low Risk. It is Needs Verification with low confidence.
-6. A verified official domain does not cancel a payment request.
+3. Payment required to unlock tasks, earnings, withdrawal, or higher-value work means High Risk, always.
+4. Lookalike domain plus brand claim means at least Needs Verification.
+5. Lookalike domain plus payment or urgency means High Risk.
+6. Insufficient evidence cannot be Low Risk. It is Needs Verification with low confidence.
+7. A verified official domain does not cancel a payment request.
 
 Floor names for code and tests:
 
 - payment_floor
 - payment_plus_pressure
+- pay_to_unlock_floor
 - lookalike_brand_floor
 - lookalike_plus_risk
 - insufficient_evidence_floor
+
+Example: seed case high-003 asks for a deposit to unlock merchant tasks and earnings. It receives payment_request and pay_to_unlock_earnings reasons, and pay_to_unlock_floor forces High Risk even if the raw score would otherwise fall in Needs Verification.
 
 ## 7. Verdict bands
 
@@ -172,7 +179,6 @@ Reason object shape:
   "code": "payment_request",
   "weight": 40,
   "explanation": "Asks for a Rs 1,999 registration fee."
-}
 }
 ```
 
@@ -236,13 +242,14 @@ Build in this order:
 
 1. Reason and result data shapes
 2. Payment checker
-3. Personal email brand claim checker
-4. Urgency checker
-5. Guaranteed selection checker
-6. Scoring and hard floors
-7. Confidence calculation
-8. Evaluation runner against seed cases
-9. Lookalike domain checker
-10. Positive evidence checker
+3. Pay-to-unlock-earnings checker
+4. Personal email brand claim checker
+5. Urgency checker
+6. Guaranteed selection checker
+7. Scoring and hard floors
+8. Confidence calculation
+9. Evaluation runner against seed cases
+10. Lookalike domain checker
+11. Positive evidence checker
 
 Do not start with AI/ML. Explainable rules come first.
