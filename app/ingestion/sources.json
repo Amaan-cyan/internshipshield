@@ -1,0 +1,72 @@
+[
+  {
+    "id": "greenhouse-boards",
+    "name": "Greenhouse public job boards",
+    "homepage": "https://docs.greenhouse.io/job-board.html",
+    "terms_url": "https://docs.greenhouse.io/job-board.html",
+    "terms_checked_on": "2027-01-01",
+    "status": "pilot",
+    "method": "official_api",
+    "notes": "Official public JSON API, no key for reads. Metadata + attribution + link to employer posting only; do not republish full descriptions. See SOURCE-TERMS-RESEARCH.md."
+  },
+  {
+    "id": "lever-postings",
+    "name": "Lever public postings",
+    "homepage": "https://github.com/lever/postings-api",
+    "terms_url": "https://github.com/lever/postings-api/blob/HEAD/README.md",
+    "terms_checked_on": "2027-01-01",
+    "status": "pilot",
+    "method": "official_api",
+    "notes": "Official public JSON API. Lever docs say published postings are publicly viewable and may be scraped by third parties. Metadata + link-out only."
+  },
+  {
+    "id": "ncs-one",
+    "name": "NCS One open jobs network",
+    "homepage": "https://one.ncs.gov.in/",
+    "terms_url": "https://one.ncs.gov.in/terms-of-use",
+    "terms_checked_on": "2027-01-01",
+    "status": "needs_permission",
+    "method": "official_api",
+    "notes": "Sanctioned seeker-app route covering NCS jobs and PM Internship Scheme internships. Must apply, pass sandbox test, and be approved before fetching. Eligibility of a student project as an India-registered organisation is unresolved."
+  },
+  {
+    "id": "aicte-portal",
+    "name": "AICTE National Internship Portal",
+    "homepage": "https://internship.aicte-india.org/",
+    "terms_url": "https://internship.aicte-india.org/terms-and-conditions",
+    "terms_checked_on": "2027-01-01",
+    "status": "link_only",
+    "method": "manual",
+    "notes": "No API. Terms ban automated collection of other users' data and claim IP in portal text. Manually curated title/company/deadline + link only; email internship@aicte-india.org for permission before scaling."
+  },
+  {
+    "id": "pmis-portal",
+    "name": "PM Internship Scheme portal",
+    "homepage": "https://pminternship.mca.gov.in/",
+    "terms_url": "https://pminternship.mca.gov.in/",
+    "terms_checked_on": "2027-01-01",
+    "status": "link_only",
+    "method": "link_out",
+    "notes": "No terms page found on 2027-01-01; listings sit behind candidate registration. Link to the official portal only; source PMIS listings via NCS One, never scrape."
+  },
+  {
+    "id": "internshala",
+    "name": "Internshala",
+    "homepage": "https://internshala.com/",
+    "terms_url": "https://internshala.com/terms#student",
+    "terms_checked_on": "2027-01-01",
+    "status": "avoid",
+    "method": "none",
+    "notes": "Terms expressly ban data mining/scraping and retransmitting content without authorization; robots.txt disallows listing paths. Written permission or nothing. Third-party scraper APIs confer no rights."
+  },
+  {
+    "id": "unstop",
+    "name": "Unstop",
+    "homepage": "https://unstop.com/",
+    "terms_url": "https://unstop.com/",
+    "terms_checked_on": "2027-01-01",
+    "status": "needs_permission",
+    "method": "none",
+    "notes": "Terms of use could not be found/read on 2027-01-01, so stance is unverified. Robots allowance is not a reuse licence. Read actual terms and get permission before any use."
+  }
+]
