@@ -10,7 +10,7 @@ Amaan chose Person A on 2027-01-01 because it is the more frontend-heavy side: D
 
 - Weekly demo slot: ____________
 - Day-to-day chat: ____________
-- Repo: https://github.com/Amaan-cyan/internshipshield (private)
+- Repo: https://github.com/Amaan-cyan/internshipshield (public, so both partners' AI agents can read it; write access still requires collaborator invitation)
 - Board: ____________
 
 Full division: `docs/TEAM-DIVISION.md`. Interfaces: `docs/CONTRACTS.md`.
